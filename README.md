@@ -22,6 +22,11 @@ running on other NUCs with software-controllable LEDs, and other distros.
 
 ### What this fork adds
 
+![NUC LED Control: the top-bar menu changing the NUC7's ring LED and power button LED](docs/demo.gif)
+
+*Animated illustration, not a screen recording. The full video is attached
+to the [latest release](https://github.com/ijiki16/intel-nuc-led/releases/latest).*
+
 * `install-fedora.sh`: one-command DKMS install for Fedora that loads the
   module at boot and lets your user control the LEDs without root
 * a GNOME Shell extension to control the LEDs from the top bar
