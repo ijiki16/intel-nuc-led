@@ -31,7 +31,10 @@ running on other NUCs with software-controllable LEDs, and other distros.
 
 ## Fedora quick install + GNOME extension (this fork)
 
-Tested on a NUC7i5BNB (BIOS BN0063) with Fedora 44 (kernel 7.2) and GNOME 50.
+Tested on a NUC7i5BNB (BIOS BN0063) with:
+
+* Fedora 44, kernel 7.2, GNOME 50, Secure Boot off
+* Fedora 45, kernel 7.3, GNOME 51, Secure Boot on (DKMS key enrolled)
 
 1. In the BIOS (F2 → Advanced → Power → Secondary Power Settings), set
    **Ring LED** and **Button LED** to **SW control**. Without this, every
