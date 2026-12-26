@@ -43,7 +43,7 @@ Tested on a NUC7i5BNB (BIOS BN0063) with Fedora 44 (kernel 7.2) and GNOME 50.
    sudo ./install-fedora.sh
    ```
 
-3. Install the GNOME Shell extension (GNOME 50), then log out and back in:
+3. Install the GNOME Shell extension (GNOME 50–51), then log out and back in:
 
    ```
    ln -s "$PWD/gnome-extension/nuc-led@ijiki16" ~/.local/share/gnome-shell/extensions/
@@ -98,8 +98,14 @@ sudo rm -rf /usr/src/intel-nuc-led-1.0 /etc/modules-load.d/nuc_led.conf /etc/mod
   refuses to load if the NUC's LED WMI interface
   (`8C5DA44C-CDC3-46B3-8619-4E26D34390B7`) is missing from
   `/sys/bus/wmi/devices/`.
-* **Module won't load with Secure Boot on:** the module is unsigned. Either
-  disable Secure Boot or sign it with a key enrolled through `mokutil`.
+* **Module won't load with Secure Boot on** (`Key was rejected by service`
+  in `journalctl -b -u systemd-modules-load`): DKMS signs the module with
+  `/var/lib/dkms/mok.pub`, but that key must be enrolled once. Run
+  `sudo mokutil --import /var/lib/dkms/mok.pub`, choose a one-time password,
+  reboot, and in the blue MOK Manager screen pick Enroll MOK → Continue →
+  Yes and enter the password. `install-fedora.sh` does this for you.
+* **Extension shows as "OUT OF DATE":** your GNOME version is not listed in
+  `shell-version` in `metadata.json`.
 * **Permission denied writing `/proc/acpi/nuc_led`:** the file is owned by
   root. Run the install script with `sudo` from your own account, or set
   `options nuc_led nuc_led_uid=<your uid>` in `/etc/modprobe.d/nuc_led.conf`.
