@@ -46,11 +46,26 @@ Tested on a NUC7i5BNB (BIOS BN0063) with:
    sudo ./install-fedora.sh
    ```
 
-3. Install the GNOME Shell extension (GNOME 50–51), then log out and back in:
+3. Install the GNOME Shell extension (GNOME 50–51). Download
+   [`nuc-led@ijiki16.shell-extension.zip`](https://github.com/ijiki16/intel-nuc-led/releases/latest/download/nuc-led@ijiki16.shell-extension.zip)
+   from the [latest release](https://github.com/ijiki16/intel-nuc-led/releases/latest), or:
+
+   ```
+   curl -LO https://github.com/ijiki16/intel-nuc-led/releases/latest/download/nuc-led@ijiki16.shell-extension.zip
+   gnome-extensions install nuc-led@ijiki16.shell-extension.zip
+   ```
+
+   Log out and back in, then enable it:
+
+   ```
+   gnome-extensions enable nuc-led@ijiki16
+   ```
+
+   To work on the extension's code instead, link the folder from this repo
+   (log out and back in after each change):
 
    ```
    ln -s "$PWD/gnome-extension/nuc-led@ijiki16" ~/.local/share/gnome-shell/extensions/
-   gnome-extensions enable nuc-led@ijiki16
    ```
 
    A ring icon appears in the top bar, tinted with the ring LED's color. Its
